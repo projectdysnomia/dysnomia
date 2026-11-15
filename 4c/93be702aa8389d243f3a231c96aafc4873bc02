@@ -1,0 +1,22 @@
+index.d.ts
+  h_a954843f2693a3 3604-3605,3611,3614,3929,3932,4009-4010
+lib/Client.js
+  h_a954843f2693a3 3039-3072,3139-3153,3183-3197
+lib/rest/Endpoints.js
+  h_a954843f2693a3 25,36,65,76
+lib/structures/Guild.js
+  h_a954843f2693a3 1331-1339,1360-1368
+lib/structures/GuildChannel.js
+  h_a954843f2693a3 141-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c93be702aa8389d243f3a231c96aafc4873bc02",
+  "prompts": {},
+  "humans": {
+    "h_a954843f2693a3": {
+      "author": "TTtie <me@tttie.cz>"
+    }
+  }
+}
