@@ -183,6 +183,7 @@ declare namespace Dysnomia {
   type ComponentTypes = Constants["ComponentTypes"][keyof Constants["ComponentTypes"]];
   type FileUploadComponentFileTypes = "image" | "video" | "audio" | `.${string}`;
   type ImageFormat = Constants["ImageFormats"][number];
+  type MenuActionItemComponent = InteractionMenuActionItemComponent | URLMenuActionItemComponent;
   type MenuActionItemStyles = Constants["MenuActionItemStyles"][keyof Constants["MenuActionItemStyles"]];
   type MessageActivityTypes = Constants["MessageActivityTypes"][keyof Constants["MessageActivityTypes"]];
   type MessageContent<T extends "hasNonce" | "" = ""> = string | AdvancedMessageContent<T>;
@@ -1877,13 +1878,20 @@ declare namespace Dysnomia {
     components: MenuActionItemComponent[];
   }
 
-  interface MenuActionItemComponent extends ComponentBase {
+  interface InteractionMenuActionItemComponent extends MenuActionItemComponentBase {
+    custom_id: string;
+    style: Exclude<MenuActionItemStyles, Constants["MenuActionItemStyles"]["LINK"]>;
+  }
+  interface URLMenuActionItemComponent extends MenuActionItemComponentBase {
+    style: Constants["MenuActionItemStyles"]["LINK"];
+    url: string;
+  }
+
+  interface MenuActionItemComponentBase extends ComponentBase {
     type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
-    custom_id?: string;
     label: string;
     style: MenuActionItemStyles;
     description?: string;
-    url?: string;
     emoji?: PartialEmoji;
     disabled?: boolean;
   }
