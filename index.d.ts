@@ -419,7 +419,8 @@ declare namespace Dysnomia {
     name?: string;
   }
   interface EditChannelPositionOptions {
-    lockPermissions?: string;
+    guildIDHint?: string;
+    lockPermissions?: boolean;
     parentID?: string;
     reason?: string;
   }
