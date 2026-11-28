@@ -1,0 +1,14 @@
+index.d.ts
+  h_a954843f2693a3 186,1881-1890
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d3e7cb156d25153ef7d0935500f023cb5fefb555",
+  "prompts": {},
+  "humans": {
+    "h_a954843f2693a3": {
+      "author": "TTtie <me@tttie.cz>"
+    }
+  }
+}
