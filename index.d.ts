@@ -171,7 +171,7 @@ declare namespace Dysnomia {
   type InviteTypes = Constants["InviteTypes"][keyof Constants["InviteTypes"]];
 
   // Message
-  type ActionRowComponents = Button | SelectMenu;
+  type ActionRowComponents = Button | SelectMenu | OverflowMenuComponent;
   type BaseSelectMenuTypes = Exclude<SelectMenuTypes, SelectMenuExtendedTypes>;
   type Button = InteractionButton | PremiumButton | URLButton;
   type ButtonStyles = Constants["ButtonStyles"][keyof Constants["ButtonStyles"]];
@@ -1449,6 +1449,10 @@ declare namespace Dysnomia {
     values: string[];
     resolved?: InteractionResolvedData;
   }
+  interface ComponentInteractionMenuActionLabelData {
+    component_type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
+    custom_id: string;
+  }
   interface InteractionCallbackResponse<T extends InteractionResponseTypes = InteractionResponseTypes> {
     interaction: {
       id: string;
@@ -1783,7 +1787,7 @@ declare namespace Dysnomia {
   interface SectionComponent extends ComponentBase {
     type: Constants["ComponentTypes"]["SECTION"];
     components: TextDisplayComponent[];
-    accessory: ThumbnailComponent | Button;
+    accessory: ThumbnailComponent | Button | OverflowMenuComponent;
   }
   interface SelectMenuDefaultValue<Type extends ("any" | "user" | "role" | "channel") = "any"> {
     id: string;
@@ -3734,7 +3738,7 @@ declare namespace Dysnomia {
   }
 
   export class ComponentInteraction extends Interaction {
-    data: ComponentInteractionButtonData | ComponentInteractionSelectMenuData;
+    data: ComponentInteractionButtonData | ComponentInteractionSelectMenuData | ComponentInteractionMenuActionLabelData;
     message: Message;
     type: Constants["InteractionTypes"]["MESSAGE_COMPONENT"];
     acknowledge(): Promise<void>;
