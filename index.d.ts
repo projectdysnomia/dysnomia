@@ -171,7 +171,7 @@ declare namespace Dysnomia {
   type InviteTypes = Constants["InviteTypes"][keyof Constants["InviteTypes"]];
 
   // Message
-  type ActionRowComponents = Button | SelectMenu;
+  type ActionRowComponents = Button | SelectMenu | OverflowMenuComponent;
   type BaseSelectMenuTypes = Exclude<SelectMenuTypes, SelectMenuExtendedTypes>;
   type Button = InteractionButton | PremiumButton | URLButton;
   type ButtonStyles = Constants["ButtonStyles"][keyof Constants["ButtonStyles"]];
@@ -183,6 +183,8 @@ declare namespace Dysnomia {
   type ComponentTypes = Constants["ComponentTypes"][keyof Constants["ComponentTypes"]];
   type FileUploadComponentFileTypes = "image" | "video" | "audio" | `.${string}`;
   type ImageFormat = Constants["ImageFormats"][number];
+  type MenuActionItemComponent = InteractionMenuActionItemComponent | URLMenuActionItemComponent;
+  type MenuActionItemStyles = Constants["MenuActionItemStyles"][keyof Constants["MenuActionItemStyles"]];
   type MessageActivityTypes = Constants["MessageActivityTypes"][keyof Constants["MessageActivityTypes"]];
   type MessageContent<T extends "hasNonce" | "" = ""> = string | AdvancedMessageContent<T>;
   type MessageReferenceSend = MessageReferenceReply | MessageReferenceForward;
@@ -1448,6 +1450,10 @@ declare namespace Dysnomia {
     values: string[];
     resolved?: InteractionResolvedData;
   }
+  interface ComponentInteractionMenuActionLabelData {
+    component_type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
+    custom_id: string;
+  }
   interface InteractionCallbackResponse<T extends InteractionResponseTypes = InteractionResponseTypes> {
     interaction: {
       id: string;
@@ -1782,7 +1788,7 @@ declare namespace Dysnomia {
   interface SectionComponent extends ComponentBase {
     type: Constants["ComponentTypes"]["SECTION"];
     components: TextDisplayComponent[];
-    accessory: ThumbnailComponent | Button;
+    accessory: ThumbnailComponent | Button | OverflowMenuComponent;
   }
   interface SelectMenuDefaultValue<Type extends ("any" | "user" | "role" | "channel") = "any"> {
     id: string;
@@ -1861,6 +1867,35 @@ declare namespace Dysnomia {
     custom_id: string;
     default?: boolean;
   }
+
+  interface OverflowMenuComponent extends ComponentBase {
+    type: Constants["ComponentTypes"]["OVERFLOW_MENU"];
+    groups: OverflowMenuGroup[];
+  }
+
+  interface OverflowMenuGroup {
+    label?: string;
+    components: MenuActionItemComponent[];
+  }
+
+  interface InteractionMenuActionItemComponent extends MenuActionItemComponentBase {
+    custom_id: string;
+    style: Exclude<MenuActionItemStyles, Constants["MenuActionItemStyles"]["LINK"]>;
+  }
+  interface URLMenuActionItemComponent extends MenuActionItemComponentBase {
+    style: Constants["MenuActionItemStyles"]["LINK"];
+    url: string;
+  }
+
+  interface MenuActionItemComponentBase extends ComponentBase {
+    type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
+    label: string;
+    style: MenuActionItemStyles;
+    description?: string;
+    emoji?: PartialEmoji;
+    disabled?: boolean;
+  }
+
   interface GetMessageReactionOptions {
     after?: string;
     limit?: number;
@@ -2643,6 +2678,8 @@ declare namespace Dysnomia {
       RADIO_GROUP:        21;
       CHECKBOX_GROUP:     22;
       CHECKBOX:           23;
+      OVERFLOW_MENU:      25;
+      MENU_ACTION_ITEM:   26;
     };
     ConnectionVisibilityTypes: {
       NONE:     0;
@@ -2896,6 +2933,11 @@ declare namespace Dysnomia {
       AUTOMOD_QUARANTINED_USERNAME:    128;
       DM_SETTINGS_UPSELL_ACKNOWLEDGED: 512;
       AUTOMOD_QUARANTINED_GUILD_TAG:   1024;
+    };
+    MenuActionItemStyles: {
+      DEFAULT: 1;
+      DANGER:  2;
+      LINK:    3;
     };
     MessageActivityTypes: {
       JOIN:         1;
@@ -3703,7 +3745,7 @@ declare namespace Dysnomia {
   }
 
   export class ComponentInteraction extends Interaction {
-    data: ComponentInteractionButtonData | ComponentInteractionSelectMenuData;
+    data: ComponentInteractionButtonData | ComponentInteractionSelectMenuData | ComponentInteractionMenuActionLabelData;
     message: Message;
     type: Constants["InteractionTypes"]["MESSAGE_COMPONENT"];
     acknowledge(): Promise<void>;
