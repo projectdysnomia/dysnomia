@@ -3109,6 +3109,7 @@ declare namespace Dysnomia {
       SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATIONS:        16;
       SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATION_REPLIES: 32;
     };
+    /** @deprecated */
     SystemJoinMessages: [
       "%user% joined the party.",
       "%user% is here.",
