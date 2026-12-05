@@ -1,0 +1,14 @@
+lib/structures/Message.js
+  h_a954843f2693a3 230-237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2942d7f33cd4436d3bacb81e389d722fe6f09929",
+  "prompts": {},
+  "humans": {
+    "h_a954843f2693a3": {
+      "author": "TTtie <me@tttie.cz>"
+    }
+  }
+}
