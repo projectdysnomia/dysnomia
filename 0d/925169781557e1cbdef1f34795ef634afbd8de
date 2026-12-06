@@ -1,0 +1,16 @@
+index.d.ts
+  h_a954843f2693a3 1712,1870-1879,2691
+lib/Constants.js
+  h_a954843f2693a3 272
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0d925169781557e1cbdef1f34795ef634afbd8de",
+  "prompts": {},
+  "humans": {
+    "h_a954843f2693a3": {
+      "author": "TTtie <me@tttie.cz>"
+    }
+  }
+}
