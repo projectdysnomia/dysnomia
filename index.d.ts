@@ -4252,6 +4252,7 @@ declare namespace Dysnomia {
 
   export class Message<T extends PossiblyUncachedTextable = TextableChannel, U extends "isSnapshot" | "" = ""> extends Base {
     activity?: MessageActivity;
+    actor?: User;
     application?: MessageApplication;
     applicationID?: string;
     attachments: Collection<Attachment>;
