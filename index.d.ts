@@ -1709,7 +1709,7 @@ declare namespace Dysnomia {
     type: Constants["ComponentTypes"]["CONTAINER"];
     accent_color?: number;
     spoiler?: boolean;
-    components: (ActionRow | TextDisplayComponent | SectionComponent | MediaGalleryComponent | SeparatorComponent | FileComponent)[];
+    components: (ActionRow | TextDisplayComponent | SectionComponent | MediaGalleryComponent | SeparatorComponent | FileComponent | CollapsibleComponent)[];
   }
   interface ComponentBase {
     type: ComponentTypes;
@@ -1866,6 +1866,16 @@ declare namespace Dysnomia {
     type: Constants["ComponentTypes"]["CHECKBOX"];
     custom_id: string;
     default?: boolean;
+  }
+  interface CollapsibleComponent extends ComponentBase {
+    type: Constants["ComponentTypes"]["COLLAPSIBLE"];
+    items: CollapsibleItem[];
+  }
+  interface CollapsibleItem {
+    label: string;
+    description?: string;
+    components: (ActionRow | TextDisplayComponent | SectionComponent | MediaGalleryComponent | SeparatorComponent | FileComponent)[];
+    expanded?: boolean;
   }
 
   interface OverflowMenuComponent extends ComponentBase {
@@ -2678,6 +2688,7 @@ declare namespace Dysnomia {
       RADIO_GROUP:        21;
       CHECKBOX_GROUP:     22;
       CHECKBOX:           23;
+      COLLAPSIBLE:        24;
       OVERFLOW_MENU:      25;
       MENU_ACTION_ITEM:   26;
     };
