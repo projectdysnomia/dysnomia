@@ -179,7 +179,7 @@ declare namespace Dysnomia {
   type ButtonStyleLink = Constants["ButtonStyles"]["LINK"];
   type ButtonStylePremium = Constants["ButtonStyles"]["PREMIUM"];
   type Component = ActionRow | ActionRowComponents | ComponentV2;
-  type ComponentV2 = SectionComponent | TextDisplayComponent | MediaGalleryComponent | SeparatorComponent | FileComponent | ContainerComponent;
+  type ComponentV2 = SectionComponent | TextDisplayComponent | MediaGalleryComponent | SeparatorComponent | FileComponent | ContainerComponent | CollapsibleComponent;
   type ComponentTypes = Constants["ComponentTypes"][keyof Constants["ComponentTypes"]];
   type FileUploadComponentFileTypes = "image" | "video" | "audio" | `.${string}`;
   type ImageFormat = Constants["ImageFormats"][number];
