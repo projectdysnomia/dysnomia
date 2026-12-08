@@ -1746,7 +1746,8 @@ declare namespace Dysnomia {
         | FileUploadComponent
         | RadioGroupComponent
         | CheckboxGroupComponent
-        | CheckboxComponent;
+        | CheckboxComponent
+        | ColorPickerComponent;
   }
   interface MediaGalleryItem {
     media: UnfurledMediaItem;
@@ -1904,6 +1905,12 @@ declare namespace Dysnomia {
     description?: string;
     emoji?: PartialEmoji;
     disabled?: boolean;
+  }
+  interface ColorPickerComponent extends ComponentBase {
+    type: Constants["ComponentTypes"]["COLOR_PICKER"];
+    custom_id: string;
+    required?: boolean;
+    default?: number | null;
   }
 
   interface GetMessageReactionOptions {
@@ -2238,6 +2245,11 @@ declare namespace Dysnomia {
   interface ModalSubmitInteractionDataCheckboxComponent extends ModalSubmitInteractionDataValueComponent {
     type: Constants["ComponentTypes"]["CHECKBOX"];
     value: boolean;
+  }
+
+  interface ModalSubmitInteractionDataColorPickerComponent extends ModalSubmitInteractionDataValueComponent {
+    type: Constants["ComponentTypes"]["COLOR_PICKER"];
+    value: number | null;
   }
 
   interface ModalSubmitInteractionData {
@@ -2691,6 +2703,7 @@ declare namespace Dysnomia {
       COLLAPSIBLE:        24;
       OVERFLOW_MENU:      25;
       MENU_ACTION_ITEM:   26;
+      COLOR_PICKER:       28;
     };
     ConnectionVisibilityTypes: {
       NONE:     0;
@@ -3191,6 +3204,13 @@ declare namespace Dysnomia {
     ThreadSortingOrders: {
       LATEST_ACTIVITY: 0;
       CREATION_DATE:   1;
+    };
+    ThumbnailSizes: {
+      LARGE_RESPONSIVE:  0;
+      LARGE:             1;
+      MEDIUM_RESPONSIVE: 2;
+      MEDIUM:            3;
+      SMALL:             4;
     };
     TextInputStyles: {
       SHORT:     1;
