@@ -171,7 +171,7 @@ declare namespace Dysnomia {
   type InviteTypes = Constants["InviteTypes"][keyof Constants["InviteTypes"]];
 
   // Message
-  type ActionRowComponents = Button | SelectMenu;
+  type ActionRowComponents = Button | SelectMenu | OverflowMenuComponent;
   type BaseSelectMenuTypes = Exclude<SelectMenuTypes, SelectMenuExtendedTypes>;
   type Button = InteractionButton | PremiumButton | URLButton;
   type ButtonStyles = Constants["ButtonStyles"][keyof Constants["ButtonStyles"]];
@@ -179,10 +179,12 @@ declare namespace Dysnomia {
   type ButtonStyleLink = Constants["ButtonStyles"]["LINK"];
   type ButtonStylePremium = Constants["ButtonStyles"]["PREMIUM"];
   type Component = ActionRow | ActionRowComponents | ComponentV2;
-  type ComponentV2 = SectionComponent | TextDisplayComponent | MediaGalleryComponent | SeparatorComponent | FileComponent | ContainerComponent;
+  type ComponentV2 = SectionComponent | TextDisplayComponent | MediaGalleryComponent | SeparatorComponent | FileComponent | ContainerComponent | CollapsibleComponent;
   type ComponentTypes = Constants["ComponentTypes"][keyof Constants["ComponentTypes"]];
   type FileUploadComponentFileTypes = "image" | "video" | "audio" | `.${string}`;
   type ImageFormat = Constants["ImageFormats"][number];
+  type MenuActionItemComponent = InteractionMenuActionItemComponent | URLMenuActionItemComponent;
+  type MenuActionItemStyles = Constants["MenuActionItemStyles"][keyof Constants["MenuActionItemStyles"]];
   type MessageActivityTypes = Constants["MessageActivityTypes"][keyof Constants["MessageActivityTypes"]];
   type MessageContent<T extends "hasNonce" | "" = ""> = string | AdvancedMessageContent<T>;
   type MessageReferenceSend = MessageReferenceReply | MessageReferenceForward;
@@ -1448,6 +1450,10 @@ declare namespace Dysnomia {
     values: string[];
     resolved?: InteractionResolvedData;
   }
+  interface ComponentInteractionMenuActionLabelData {
+    component_type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
+    custom_id: string;
+  }
   interface InteractionCallbackResponse<T extends InteractionResponseTypes = InteractionResponseTypes> {
     interaction: {
       id: string;
@@ -1703,7 +1709,7 @@ declare namespace Dysnomia {
     type: Constants["ComponentTypes"]["CONTAINER"];
     accent_color?: number;
     spoiler?: boolean;
-    components: (ActionRow | TextDisplayComponent | SectionComponent | MediaGalleryComponent | SeparatorComponent | FileComponent)[];
+    components: (ActionRow | TextDisplayComponent | SectionComponent | MediaGalleryComponent | SeparatorComponent | FileComponent | CollapsibleComponent)[];
   }
   interface ComponentBase {
     type: ComponentTypes;
@@ -1740,7 +1746,8 @@ declare namespace Dysnomia {
         | FileUploadComponent
         | RadioGroupComponent
         | CheckboxGroupComponent
-        | CheckboxComponent;
+        | CheckboxComponent
+        | ColorPickerComponent;
   }
   interface MediaGalleryItem {
     media: UnfurledMediaItem;
@@ -1782,7 +1789,7 @@ declare namespace Dysnomia {
   interface SectionComponent extends ComponentBase {
     type: Constants["ComponentTypes"]["SECTION"];
     components: TextDisplayComponent[];
-    accessory: ThumbnailComponent | Button;
+    accessory: ThumbnailComponent | Button | OverflowMenuComponent;
   }
   interface SelectMenuDefaultValue<Type extends ("any" | "user" | "role" | "channel") = "any"> {
     id: string;
@@ -1861,6 +1868,51 @@ declare namespace Dysnomia {
     custom_id: string;
     default?: boolean;
   }
+  interface CollapsibleComponent extends ComponentBase {
+    type: Constants["ComponentTypes"]["COLLAPSIBLE"];
+    items: CollapsibleItem[];
+  }
+  interface CollapsibleItem {
+    label: string;
+    description?: string;
+    components: (ActionRow | TextDisplayComponent | SectionComponent | MediaGalleryComponent | SeparatorComponent | FileComponent)[];
+    expanded?: boolean;
+  }
+
+  interface OverflowMenuComponent extends ComponentBase {
+    type: Constants["ComponentTypes"]["OVERFLOW_MENU"];
+    groups: OverflowMenuGroup[];
+  }
+
+  interface OverflowMenuGroup {
+    label?: string;
+    components: MenuActionItemComponent[];
+  }
+
+  interface InteractionMenuActionItemComponent extends MenuActionItemComponentBase {
+    custom_id: string;
+    style: Exclude<MenuActionItemStyles, Constants["MenuActionItemStyles"]["LINK"]>;
+  }
+  interface URLMenuActionItemComponent extends MenuActionItemComponentBase {
+    style: Constants["MenuActionItemStyles"]["LINK"];
+    url: string;
+  }
+
+  interface MenuActionItemComponentBase extends ComponentBase {
+    type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
+    label: string;
+    style: MenuActionItemStyles;
+    description?: string;
+    emoji?: PartialEmoji;
+    disabled?: boolean;
+  }
+  interface ColorPickerComponent extends ComponentBase {
+    type: Constants["ComponentTypes"]["COLOR_PICKER"];
+    custom_id: string;
+    required?: boolean;
+    default?: number | null;
+  }
+
   interface GetMessageReactionOptions {
     after?: string;
     limit?: number;
@@ -2193,6 +2245,11 @@ declare namespace Dysnomia {
   interface ModalSubmitInteractionDataCheckboxComponent extends ModalSubmitInteractionDataValueComponent {
     type: Constants["ComponentTypes"]["CHECKBOX"];
     value: boolean;
+  }
+
+  interface ModalSubmitInteractionDataColorPickerComponent extends ModalSubmitInteractionDataValueComponent {
+    type: Constants["ComponentTypes"]["COLOR_PICKER"];
+    value: number | null;
   }
 
   interface ModalSubmitInteractionData {
@@ -2643,6 +2700,10 @@ declare namespace Dysnomia {
       RADIO_GROUP:        21;
       CHECKBOX_GROUP:     22;
       CHECKBOX:           23;
+      COLLAPSIBLE:        24;
+      OVERFLOW_MENU:      25;
+      MENU_ACTION_ITEM:   26;
+      COLOR_PICKER:       28;
     };
     ConnectionVisibilityTypes: {
       NONE:     0;
@@ -2897,6 +2958,11 @@ declare namespace Dysnomia {
       DM_SETTINGS_UPSELL_ACKNOWLEDGED: 512;
       AUTOMOD_QUARANTINED_GUILD_TAG:   1024;
     };
+    MenuActionItemStyles: {
+      DEFAULT: 1;
+      DANGER:  2;
+      LINK:    3;
+    };
     MessageActivityTypes: {
       JOIN:         1;
       SPECTATE:     2;
@@ -3138,6 +3204,13 @@ declare namespace Dysnomia {
     ThreadSortingOrders: {
       LATEST_ACTIVITY: 0;
       CREATION_DATE:   1;
+    };
+    ThumbnailSizes: {
+      LARGE_RESPONSIVE:  0;
+      LARGE:             1;
+      MEDIUM_RESPONSIVE: 2;
+      MEDIUM:            3;
+      SMALL:             4;
     };
     TextInputStyles: {
       SHORT:     1;
@@ -3704,7 +3777,7 @@ declare namespace Dysnomia {
   }
 
   export class ComponentInteraction extends Interaction {
-    data: ComponentInteractionButtonData | ComponentInteractionSelectMenuData;
+    data: ComponentInteractionButtonData | ComponentInteractionSelectMenuData | ComponentInteractionMenuActionLabelData;
     message: Message;
     type: Constants["InteractionTypes"]["MESSAGE_COMPONENT"];
     acknowledge(): Promise<void>;
