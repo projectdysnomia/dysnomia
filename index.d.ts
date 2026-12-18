@@ -1901,7 +1901,7 @@ declare namespace Dysnomia {
   interface MenuActionItemComponentBase extends ComponentBase {
     type: Constants["ComponentTypes"]["MENU_ACTION_ITEM"];
     label: string;
-    style: MenuActionItemStyles;
+    style?: MenuActionItemStyles;
     description?: string;
     emoji?: PartialEmoji;
     disabled?: boolean;
@@ -2220,7 +2220,8 @@ declare namespace Dysnomia {
         | ModalSubmitInteractionDataFileUploadComponent
         | ModalSubmitInteractionDataRadioGroupComponent
         | ModalSubmitInteractionDataCheckboxGroupComponent
-        | ModalSubmitInteractionDataCheckboxComponent;
+        | ModalSubmitInteractionDataCheckboxComponent
+        | ModalSubmitInteractionDataColorPickerComponent;
   }
 
   interface ModalSubmitInteractionDataTextDisplayComponent extends Required<ComponentBase> {
