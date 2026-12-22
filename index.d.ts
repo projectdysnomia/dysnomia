@@ -4619,6 +4619,7 @@ declare namespace Dysnomia {
     options: GatewayOptions;
     constructor(client: Client, options?: GatewayOptions);
     connect(shard: Shard): void;
+    resolveFromGuild(guildID: string): number;
     spawn(id: number): void;
     tryConnect(): void;
     toString(): string;
